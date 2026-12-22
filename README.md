@@ -1,6 +1,6 @@
 # TestBuddy
 
-An open-source test management app: organise test cases, plan and execute test runs, track milestones, and report progress. Apache-2.0.
+An open-source test management app for QA and delivery teams: organise test cases, plan and execute test runs, track milestones, and report progress. Apache-2.0.
 
 > Original idea and specification by maxlinux (https://github.com/maxlinux/testbuddy).
 
@@ -10,13 +10,20 @@ Repository: https://github.com/StillNotBald/testbuddy
 
 ## Status
 
-**Milestone 0: a UI on a mock local database.** Read this before you try it.
+**Milestone 0: a working UI on a mock local database.** It is a prototype for reviewing the workflows before the backend is built, and it is not ready for real test data.
 
 - There is **no server yet**. All data lives in your browser (local storage), seeded from deterministic fixtures. Edits persist in that browser only. Nothing is shared between users or machines.
 - Sign-in is a demo account picker (demo password `demo-only`, API token prefix `tb_demo_`). There is no real authentication.
 - The PocketBase backend (pinned v0.40.6) arrives in Milestone 1 behind the same typed service interfaces. The approved UI stays as it is.
 - An **MCP server** for AI agents is built (`/api/mcp` over HTTP, plus a stdio server for Claude Desktop): 15 tools, token auth, the same role rules, an audit entry per write. In M0 it runs on its own server-side demo dataset, separate from your browser. See [`docs/mcp/README.md`](docs/mcp/README.md).
 - The REST API, CI result ingestion and integrations are specified in `docs/api/openapi.yaml` and `docs/implementation-plan.md`. They are **not built**.
+
+## Worth a look
+
+- **A backend that can be swapped.** Screens call typed service interfaces ([`src/services/interfaces.ts`](src/services/interfaces.ts)), so the planned PocketBase services can replace the mock ones without screen changes.
+- **Agent access with the same rules as people.** The MCP server ([`src/mcp/`](src/mcp/)) applies token auth, role checks, a rate limit and an audit entry per write.
+- **Traceable scope.** [`requirements/TRACEABILITY.md`](requirements/TRACEABILITY.md) tracks 238 requirements, and `npm run rtm:verify` fails CI when the two files disagree. Most are still open or partial because there is no backend yet.
+- **Checks in CI.** Lint, type check, 194 unit tests, the traceability gate, a production build and Playwright tests.
 
 ## What works now
 
@@ -113,7 +120,7 @@ From [`docs/implementation-plan.md`](docs/implementation-plan.md). Requirement s
 
 | Milestone | Scope | State |
 |---|---|---|
-| M0 | UI prototype on a mock local database | Built; owner review gate pending |
+| M0 | UI prototype on a mock local database | Built; awaiting design review |
 | M1 | Working foundation: PocketBase v0.40.6, auth, projects, roles, audit, all collections | Not started |
 | M2 | Case repository on the server: versions, import, tags, deletion rules | Not started |
 | M3 | Test execution: plans, runs, results, attachments, dashboard | Not started |
